@@ -1,0 +1,65 @@
++ set -euo pipefail
++++ dirname ./main.sh
+++ cd .
+++ pwd
++ SCRIPT_DIR=/opt/SysMonitor-Pro
++ source /opt/SysMonitor-Pro/lib/logger.sh
+++++ dirname /opt/SysMonitor-Pro/lib/logger.sh
++++ cd /opt/SysMonitor-Pro/lib/..
++++ pwd
+++ LOG_DIR=/opt/SysMonitor-Pro/logs
+++ mkdir -p /opt/SysMonitor-Pro/logs
++ source /opt/SysMonitor-Pro/config/settings.conf
+++ REPORT_RETENTION_DAYS=7
+++ CRITICAL_SERVICES=("sshd" "crond" "rsyslog" "NetworkManager" "firewalld")
+++++ dirname /opt/SysMonitor-Pro/config/settings.conf
++++ cd /opt/SysMonitor-Pro/config/..
++++ pwd
+++ BASE_DIR=/opt/SysMonitor-Pro
+++ LOG_DIR=/opt/SysMonitor-Pro/logs
+++ REPORT_DIR=/opt/SysMonitor-Pro/reports
+++ STATE_DIR=/opt/SysMonitor-Pro/state
+++ LOG_LEVEL=INFO
+++ ENABLE_SYSTEM_MONITOR=1
+++ ENABLE_PROCESS_MONITOR=1
+++ ENABLE_SERVICE_CHECK=1
+++ ENABLE_NETWORK_MONITOR=1
+++ ENABLE_HTML_REPORT=1
++ source /opt/SysMonitor-Pro/config/thresholds.conf
+++ CPU_WARN=70
+++ CPU_CRIT=90
+++ MEM_WARN=70
+++ MEM_CRIT=90
+++ DISK_WARN=75
+++ DISK_CRIT=90
+++ LOAD_WARN_FACTOR=1.0
+++ LOAD_CRIT_FACTOR=2.0
++ source /opt/SysMonitor-Pro/lib/system_monitor.sh
++ trap cleanup EXIT INT TERM
++ main
++ log_info 'Starting SysMonitor Pro (skeleton)'
++ log_with_level INFO 'Starting SysMonitor Pro (skeleton)'
++ local level=INFO
++ shift
++ local 'msg=Starting SysMonitor Pro (skeleton)'
++ local ts
+++ date '+%Y-%m-%d %H:%M:%S'
++ ts='2025-09-30 13:33:01'
++ tee -a /opt/SysMonitor-Pro/logs/sysmonitor.log
++ echo '[2025-09-30 13:33:01] [INFO] Starting SysMonitor Pro (skeleton)'
+[2025-09-30 13:33:01] [INFO] Starting SysMonitor Pro (skeleton)
++ [[ INFO == \C\R\I\T\I\C\A\L ]]
++ cleanup
++ local rc=1
++ log_info 'Cleanup (exit code 1)'
++ log_with_level INFO 'Cleanup (exit code 1)'
++ local level=INFO
++ shift
++ local 'msg=Cleanup (exit code 1)'
++ local ts
+++ date '+%Y-%m-%d %H:%M:%S'
++ ts='2025-09-30 13:33:01'
++ tee -a /opt/SysMonitor-Pro/logs/sysmonitor.log
++ echo '[2025-09-30 13:33:01] [INFO] Cleanup (exit code 1)'
+[2025-09-30 13:33:01] [INFO] Cleanup (exit code 1)
++ [[ INFO == \C\R\I\T\I\C\A\L ]]

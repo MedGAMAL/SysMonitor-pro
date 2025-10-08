@@ -1,0 +1,10 @@
+.vagrant/
+
+*.tmp
+*.swp
+*~
+
+.DS_Store
+Thumbs.db
+
+.vscode/
